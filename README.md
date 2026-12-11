@@ -16,14 +16,33 @@ codebase in a new repository.
 
 ## ✨ Features
 
-- **Rich scrolling animation system** — scroll progress bar, aurora hero
-  backdrop, masked headline reveal, floating review cards with pointer
-  parallax (never overlapping the headline), staggered clip/fade section
-  reveals, donut + bars that draw in on scroll, 3D tilt-and-shine category
-  cards, scroll-lit keywords, animated probability bars with a tasteful
-  confetti burst on positive predictions, spring modal, animated nav
-  underlines, back-to-top — all transform/opacity only and fully disabled
-  under `prefers-reduced-motion`
+- **Motion-rich v2 animation system** (Framer Motion + GSAP ScrollTrigger +
+  Lenis smooth scrolling):
+  - Intro loader curtain counting 0→100% that lifts with a curved wipe
+  - **Pinned scroll story** — review cards start scattered, scroll scrubs
+    them into three sentiment piles, then out into a ring with filter pills
+    that light up one mood at a time
+  - **3D coverflow carousel** — drag / swipe / tap / arrow keys, auto-advance
+    with pause on hover or focus, spring physics on every card
+  - Hero masked-line headline reveal, floating cards with multi-depth
+    pointer parallax, animated aurora + grain backdrop, magnetic buttons,
+    animated counters and a scroll cue
+  - Scroll-scrubbed keyword lighting with a sticky heading, donut stroke
+    draw-in, growing bars, giant outlined background words, twin marquees
+    running in opposite directions
+  - **Tap physics everywhere** — ripple ink, spring press states, sliding
+    tab pills, 3D tilt-and-shine category cards, shared-element spring
+    modal, animated probability bars with counted confidence, confetti
+    burst on positive predictions, shake on negative, staggered example
+    chips and matched-word pops
+  - Custom cursor ring that expands and labels itself ("drag", "tap",
+    "open"…) on desktop, hide-on-scroll-down header with active-section
+    underline, gradient scroll progress bar, back-to-top progress ring
+  - All transform/opacity based; `prefers-reduced-motion` disables pinning,
+    parallax, cursor, marquee, confetti and smooth scrolling while keeping
+    every value correct and visible. CSS 3D is used instead of WebGL
+    (Three.js) for the carousel — lighter bundle, crisp text, no fallback
+    scene needed
 - **Sentiment overview** — labelled donut + bars (positive, **neutral**, negative)
 - **Filterable review cards** with proper tab semantics
 - **Category explorer** — real buttons opening a focus-trapped dialog
@@ -42,7 +61,7 @@ codebase in a new repository.
 
 | Layer | Tech |
 |---|---|
-| Frontend | React 18 + Vite + TypeScript, hand-written CSS animations (no heavy 3D/scroll libraries — faster, calmer, reduced-motion friendly) |
+| Frontend | React 18 + Vite + TypeScript + Framer Motion + GSAP ScrollTrigger + Lenis smooth scroll, hand-written CSS (CSS 3D coverflow instead of WebGL) |
 | Backend | FastAPI (Python) mirroring the original API shape |
 | Scoring | Transparent lexicon with negation + intensifier handling (same logic in TS and Python) |
 | Tests | pytest + FastAPI TestClient |
@@ -110,7 +129,7 @@ demo convenience).
 ## 📁 Structure
 
 ```text
-frontend/   React + Vite + TypeScript app (src/App.tsx, src/lib/, src/styles.css)
+frontend/   React + Vite + TypeScript app (src/App.tsx, src/motion/, src/sections/, src/lib/, src/styles.css)
 backend/    FastAPI app (app/main.py, app/sentiment.py, app/data.py, tests/)
 vercel.json Root deployment config for the frontend
 ```
